@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a FullPageOS kiosk",
+        "description": "Install the kiosk agent on the Pi first. The installer prints the host, port and token to enter here.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "token": "Access token"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the Pi.",
+          "port": "Agent port (default 8765).",
+          "token": "Shown by the installer. Run `sudo grep TOKEN /etc/fullpageos-kiosk-agent.env` on the Pi to see it again."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter the kiosk token",
+        "description": "The agent on {host} rejected the saved token.",
+        "data": {
+          "token": "Access token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Reload page"
+      }
+    },
+    "switch": {
+      "display": {
+        "name": "Display"
+      }
+    },
+    "sensor": {
+      "cpu_temperature": {
+        "name": "CPU temperature"
+      },
+      "last_boot": {
+        "name": "Last boot"
+      },
+      "url": {
+        "name": "Page URL"
+      }
+    }
+  }
+}
