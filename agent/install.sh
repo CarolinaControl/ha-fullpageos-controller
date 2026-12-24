@@ -80,7 +80,7 @@ bold "Creating systemd service…"
 sudo tee "$SERVICE_FILE" >/dev/null <<EOF
 [Unit]
 Description=FullPageOS kiosk agent (Home Assistant control)
-After=network-online.target graphical.target
+After=network-online.target
 Wants=network-online.target
 
 [Service]
