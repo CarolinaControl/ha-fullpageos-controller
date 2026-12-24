@@ -67,6 +67,22 @@ Copy `custom_components/fullpageos_controller` into your Home Assistant `config/
 **Settings → Devices & services → Add integration → FullPageOS Controller**. Enter the host, port and token from step 1.
 To add more kiosks, repeat steps 1 and 3 for each Pi.
 
+## Updating
+
+The integration and the Pi agent are updated separately.
+
+- **Integration:** update it in HACS, then restart Home Assistant.
+- **Pi agent:** re-run the installer on the Pi. It upgrades the agent and keeps your
+  existing token, so nothing changes in Home Assistant:
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/carolinacontrol/ha-fullpageos-controller/main/agent/install.sh | bash
+  ```
+
+Check the installed agent version with
+`curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8765/api/status` on the Pi.
+See the [changelog](CHANGELOG.md) for what changed in each version.
+
 ## Automation examples
 
 Screen off at night, on in the morning, and reload the page each morning:
@@ -128,6 +144,7 @@ curl -H "Authorization: Bearer $TOKEN" http://<pi-ip>:8765/api/status
 | "Invalid authentication" | Copy the token again with `sudo grep TOKEN /etc/fullpageos-kiosk-agent.env`. |
 | Reload does nothing | Read the agent logs with `journalctl -u fullpageos-kiosk-agent -n 50`. Check that `DISPLAY=:0` and `XAUTHORITY` in the env file match your kiosk session. |
 | Display switch does nothing | Some HDMI screens ignore DPMS standby. Try another input or check the monitor's power-saving setting. |
+| Kiosk goes offline after the Pi reboots ("Cannot connect to host … :8765") | Fixed in 1.0.1. Re-run the installer, or see the [changelog](CHANGELOG.md) for a two-line fix. Then check the agent with `systemctl is-active fullpageos-kiosk-agent`. |
 | Restart does nothing | Check the reboot permission with `sudo -l -U <kiosk-user>`. It should list `/sbin/reboot`. |
 
 ## Security
